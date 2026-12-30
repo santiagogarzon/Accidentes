@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { WHATSAPP_URL } from "@/lib/constants";
-import { LogoMark } from "@/components/brand/logo";
+import Image from "next/image";
+import { LoopVideo } from "@/components/media/loop-video";
 
 interface HeroProps {
   variant?: "dark" | "light";
@@ -10,6 +11,8 @@ interface HeroProps {
   highlight?: string;
   subtitle: string;
   showTrustBar?: boolean;
+  /** Show the illustrative video next to the headline (desktop and mobile). */
+  showVideo?: boolean;
 }
 
 function CheckIcon() {
@@ -36,6 +39,7 @@ export function Hero({
   highlight,
   subtitle,
   showTrustBar = false,
+  showVideo = false,
 }: HeroProps) {
   const heading = renderTitle(title, highlight);
   if (variant === "light") {
@@ -64,27 +68,22 @@ export function Hero({
 
   return (
     <section className="relative min-h-[88vh] bg-navy-600 flex items-center overflow-hidden">
-      {/* Decorative background: soft light, shield watermark and the orange road */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-        <div className="absolute -top-32 -right-32 w-[520px] h-[520px] rounded-full bg-navy-400/20 blur-3xl" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 rounded-full bg-navy-900/60 blur-3xl" />
-        <LogoMark
-          tone="dark"
-          className="hidden lg:block absolute right-[4%] top-1/2 -translate-y-1/2 h-[440px] w-auto opacity-[0.12]"
+      {/* Background: navy with the orange roads from the brand */}
+      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <Image
+          src="/media/fondo-rutas.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[center_70%]"
         />
-        <svg
-          className="absolute -bottom-2 right-0 w-[70%] max-w-[760px] h-auto"
-          viewBox="0 0 760 220"
-          fill="none"
-          preserveAspectRatio="xMaxYMax meet"
-        >
-          <path d="M120 220 C 360 200 560 120 760 10" stroke="#F26B21" strokeWidth="14" />
-          <path d="M250 220 C 450 205 610 140 760 70" stroke="#F26B21" strokeWidth="6" strokeDasharray="34 22" opacity="0.85" />
-          <path d="M380 220 C 540 212 660 170 760 130" stroke="#F26B21" strokeWidth="14" />
-        </svg>
+        <div className="absolute inset-0 bg-gradient-to-r from-navy-600/95 via-navy-600/80 to-navy-600/30" />
+        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-navy-600/80 to-transparent" />
       </div>
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 w-full">
+        <div className={showVideo ? "grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-12 items-center" : ""}>
         <div className="max-w-3xl">
           {/* Badge */}
           <div className="inline-flex items-center gap-2 bg-brand-500/10 border border-brand-500/20 rounded-full px-4 py-1.5 mb-8">
@@ -94,7 +93,7 @@ export function Hero({
             </span>
           </div>
 
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1] mb-6">
+          <h1 className={`text-4xl md:text-5xl ${showVideo ? "lg:text-[3.25rem]" : "lg:text-6xl"} font-extrabold tracking-tight text-white leading-[1.1] mb-6`}>
             {heading}
           </h1>
 
@@ -137,6 +136,23 @@ export function Hero({
               ))}
             </div>
           )}
+        </div>
+        {showVideo && (
+          <figure className="w-full max-w-md mx-auto lg:max-w-none">
+            <div className="rounded-3xl bg-white/10 p-2 ring-1 ring-white/15 backdrop-blur-sm shadow-2xl shadow-navy-900/50">
+              <LoopVideo
+                src="/media/mensaje-aseguradora.mp4"
+                poster="/media/mensaje-aseguradora-poster.jpg"
+                label="Recreación: un hombre lee en el celular la oferta de la aseguradora al lado de su auto chocado"
+                note="Recreación ilustrativa"
+                className="aspect-video rounded-2xl"
+              />
+            </div>
+            <figcaption className="mt-3 text-center text-sm text-navy-100">
+              &ldquo;La aseguradora me ofrece la mitad.&rdquo; Antes de aceptar, revisá tu caso.
+            </figcaption>
+          </figure>
+        )}
         </div>
       </div>
     </section>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { WHATSAPP_URL } from "@/lib/constants";
 
@@ -60,7 +61,8 @@ export function FeeModel({ id }: FeeModelProps) {
   return (
     <section id={id} className="py-20 bg-navy-600 relative overflow-hidden">
       {/* Decorative shapes */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+      <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        <Image src="/media/fondo-rutas.jpg" alt="" fill sizes="100vw" className="object-cover object-bottom opacity-35" />
         <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-navy-500/30 blur-3xl" />
         <div className="absolute -bottom-20 -left-20 w-72 h-72 rounded-full bg-navy-700/40 blur-3xl" />
       </div>

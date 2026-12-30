@@ -12,6 +12,7 @@ import { Documentation } from "@/components/sections/documentation";
 import { About } from "@/components/sections/about";
 import { FAQSection } from "@/components/sections/faq-section";
 import { CTASection } from "@/components/sections/cta-section";
+import { VideoStory } from "@/components/sections/video-story";
 import { ContentBlock, ContentHighlight } from "@/components/sections/content-block";
 
 export const metadata: Metadata = buildMetadata(pagesData.home);
@@ -30,12 +31,15 @@ export default function HomePage() {
         highlight="lo que corresponde"
         subtitle="Revisamos tu caso sin costo para vos. Si hay un reclamo viable, te orientamos con claridad y te ayudamos a avanzar sin que pagues por adelantado."
         showTrustBar={true}
+        showVideo
       />
 
       <ProblemCards
         title="Situaciones comunes después de un accidente"
         subtitle="Si te está pasando algo de esto, vale la pena revisar tu caso antes de cerrar el reclamo."
       />
+
+      <VideoStory />
 
       <ProcessSteps id="como-funciona" />
 

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { WHATSAPP_URL } from "@/lib/constants";
 
@@ -49,7 +50,21 @@ export function Documentation() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+          <figure className="relative md:col-span-2 lg:col-span-1 min-h-[260px] overflow-hidden rounded-2xl shadow-card">
+            <Image
+              src="/media/documentacion-reclamo.jpg"
+              alt="Carpeta, formulario de reclamo, lapicera, celular y llaves del auto sobre un escritorio"
+              fill
+              sizes="(min-width: 1024px) 370px, (min-width: 768px) 700px, 100vw"
+              className="object-cover"
+            />
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-900/85 to-transparent p-5 pt-16">
+              <p className="text-white font-semibold leading-snug">
+                Con lo que tengas a mano alcanza para empezar.
+              </p>
+            </div>
+          </figure>
           <div className="bg-white rounded-2xl border border-slate-100 p-7 shadow-card">
             <div className="flex items-center gap-3 mb-5">
               <div className="w-10 h-10 rounded-xl bg-navy-50 text-navy-600 flex items-center justify-center">

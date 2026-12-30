@@ -1,3 +1,4 @@
+import Image from "next/image";
 function CheckIcon() {
   return (
     <svg
@@ -60,7 +61,20 @@ export function CaseTypes() {
               ))}
             </ul>
           </div>
-          <div className="lg:pt-16">
+          <div>
+            <figure className="relative mb-8 overflow-hidden rounded-2xl aspect-[16/9] shadow-elevated">
+              <Image
+                src="/media/auto-chocado-calle.jpg"
+                alt="Auto con el frente chocado estacionado en una calle de barrio"
+                fill
+                sizes="(min-width: 1024px) 560px, 100vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-x-0 bottom-0 h-1.5 bg-brand-500" />
+              <figcaption className="absolute left-3 top-3 rounded-full bg-navy-900/70 px-3 py-1 text-[11px] font-medium text-white/85 backdrop-blur-sm">
+                Imagen ilustrativa
+              </figcaption>
+            </figure>
             <ul className="space-y-3 mb-8">
               {col2.map((item, i) => (
                 <li key={i} className="flex items-start gap-3">

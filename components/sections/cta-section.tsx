@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { WHATSAPP_URL, LAWYER } from "@/lib/constants";
 
@@ -13,18 +14,18 @@ export function CTASection({
   ctaText = "Hablar por WhatsApp ahora",
 }: CTASectionProps) {
   return (
-    <section className="py-20 bg-navy-900 relative overflow-hidden">
-      {/* Decorative background */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[500px] h-[500px] rounded-full bg-navy-700/30 blur-3xl" />
-        <div
-          className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 1px 1px, white 1px, transparent 0)",
-            backgroundSize: "40px 40px",
-          }}
+    <section className="py-24 bg-navy-600 relative overflow-hidden">
+      {/* Background photo with navy overlay */}
+      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <Image
+          src="/media/apreton-de-manos.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-center"
         />
+        <div className="absolute inset-0 bg-navy-600/90" />
+        <div className="absolute inset-x-0 bottom-0 h-1.5 bg-brand-500" />
       </div>
 
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
