@@ -100,7 +100,7 @@ export function FeeModel({ id }: FeeModelProps) {
           <p className="text-white text-base md:text-lg leading-relaxed">
             Si el reclamo avanza favorablemente,{" "}
             <strong>el honorario es un porcentaje acordado del monto que la aseguradora paga</strong>.
-            La idea es que podas analizar tu caso con claridad y decidir con información, sin cargar con un costo inicial.
+            La idea es que podás analizar tu caso con claridad y decidir con información, sin cargar con un costo inicial.
           </p>
         </div>
 

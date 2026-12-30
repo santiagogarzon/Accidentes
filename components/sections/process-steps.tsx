@@ -44,44 +44,33 @@ export function ProcessSteps({ id }: ProcessStepsProps) {
             Cómo trabajamos
           </h2>
           <p className="text-lg text-slate-500 max-w-2xl mx-auto">
-            Un proceso claro, sin burocracia y orientado a que vos podas tomar
+            Un proceso claro, sin burocracia y orientado a que vos podás tomar
             decisiones informadas.
           </p>
         </div>
 
-        {/* Desktop: horizontal stepper */}
-        <div className="hidden md:grid md:grid-cols-4 gap-0 relative">
-          {/* Connector line */}
-          <div className="absolute top-8 left-[12.5%] right-[12.5%] h-px bg-navy-100 z-0" />
+        {/* One list for every screen: vertical on mobile, four columns on desktop */}
+        <ol className="relative grid grid-cols-1 md:grid-cols-4 gap-0">
+          {/* Connector line (desktop) */}
+          <div
+            aria-hidden="true"
+            className="hidden md:block absolute top-8 left-[12.5%] right-[12.5%] h-px bg-navy-100 z-0"
+          />
 
           {steps.map((step, index) => (
-            <div key={index} className="relative flex flex-col items-center text-center px-4">
-              <div className="relative z-10 w-16 h-16 rounded-2xl bg-navy-600 text-white font-bold text-lg flex items-center justify-center mb-5 shadow-lg shadow-navy-600/25">
-                {step.number}
-              </div>
-              <h3 className="font-semibold text-navy-700 mb-2 text-base leading-snug">
-                {step.title}
-              </h3>
-              <p className="text-slate-500 text-sm leading-relaxed">
-                {step.description}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {/* Mobile: vertical stepper */}
-        <div className="md:hidden space-y-0">
-          {steps.map((step, index) => (
-            <div key={index} className="flex gap-5">
-              <div className="flex flex-col items-center">
-                <div className="w-12 h-12 rounded-xl bg-navy-600 text-white font-bold flex items-center justify-center flex-shrink-0 shadow-lg shadow-navy-600/25 text-sm">
+            <li
+              key={index}
+              className="relative flex gap-5 md:flex-col md:items-center md:text-center md:gap-0 md:px-4"
+            >
+              <div className="flex flex-col items-center md:block">
+                <div className="relative z-10 w-12 h-12 md:w-16 md:h-16 rounded-xl md:rounded-2xl bg-navy-600 text-white font-bold text-sm md:text-lg flex items-center justify-center flex-shrink-0 md:mb-5 shadow-lg shadow-navy-600/25">
                   {step.number}
                 </div>
                 {index < steps.length - 1 && (
-                  <div className="w-px flex-1 bg-navy-100 my-3" />
+                  <div aria-hidden="true" className="md:hidden w-px flex-1 bg-navy-100 my-3" />
                 )}
               </div>
-              <div className="pb-8 pt-1">
+              <div className="pb-8 pt-1 md:pb-0 md:pt-0">
                 <h3 className="font-semibold text-navy-700 mb-2 text-base leading-snug">
                   {step.title}
                 </h3>
@@ -89,9 +78,9 @@ export function ProcessSteps({ id }: ProcessStepsProps) {
                   {step.description}
                 </p>
               </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
