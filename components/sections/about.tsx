@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LAWYER, WHATSAPP_URL } from "@/lib/constants";
+import { LogoMark } from "@/components/brand/logo";
 
 function CredentialItem({ children }: { children: React.ReactNode }) {
   return (
@@ -55,11 +56,11 @@ export function About() {
 
           <div>
             {/* Visual accent card */}
-            <div className="bg-navy-600 rounded-3xl p-8 text-white relative overflow-hidden mb-6">
+            <div className="bg-navy-600 rounded-3xl p-8 text-white relative overflow-hidden mb-6 border-b-4 border-brand-500">
               <div className="absolute -top-8 -right-8 w-32 h-32 rounded-full bg-navy-500/40 blur-2xl" />
               <div className="absolute -bottom-8 -left-8 w-32 h-32 rounded-full bg-navy-700/40 blur-2xl" />
               <div className="relative">
-                <div className="text-5xl font-black text-white/20 mb-4 leading-none">GD</div>
+                <LogoMark tone="dark" className="h-16 w-auto mb-5" />
                 <p className="font-bold text-xl mb-1">{LAWYER.name}</p>
                 <p className="text-navy-200 text-sm">{LAWYER.title}</p>
                 <p className="text-navy-300 text-xs mt-1">{LAWYER.city}</p>
