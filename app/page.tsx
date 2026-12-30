@@ -27,6 +27,7 @@ export default function HomePage() {
       <Hero
         variant="dark"
         title="¿La aseguradora no te paga lo que corresponde por tu accidente?"
+        highlight="lo que corresponde"
         subtitle="Revisamos tu caso sin costo para vos. Si hay un reclamo viable, te orientamos con claridad y te ayudamos a avanzar sin que pagues por adelantado."
         showTrustBar={true}
       />

@@ -17,7 +17,7 @@ export function ContentBlock({
 }: ContentBlockProps) {
   const bgClasses = {
     white: "bg-white",
-    slate: "bg-slate-50",
+    slate: "bg-sand-50",
   };
 
   return (
@@ -55,9 +55,9 @@ export function ContentCallout({
   children: ReactNode;
 }) {
   return (
-    <div className="bg-emerald-50 border border-emerald-100 rounded-2xl px-6 py-5 my-6">
-      <p className="font-semibold text-emerald-700 mb-1 text-sm">{title}</p>
-      <div className="text-emerald-800 text-sm leading-relaxed">{children}</div>
+    <div className="bg-brand-50 border border-brand-100 rounded-2xl px-6 py-5 my-6">
+      <p className="font-semibold text-brand-700 mb-1 text-sm">{title}</p>
+      <div className="text-brand-800 text-sm leading-relaxed">{children}</div>
     </div>
   );
 }

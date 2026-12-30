@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { WHATSAPP_URL } from "@/lib/constants";
+import { Logo } from "@/components/brand/logo";
 
 const navLinks = [
   { label: "Cómo funciona", href: "/#como-funciona" },
@@ -17,16 +18,11 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-100">
       <nav
-        className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between"
+        className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between"
         aria-label="Navegación principal"
       >
-        <Link href="/" className="flex flex-col leading-tight group">
-          <span className="font-bold text-navy-600 text-lg tracking-tight group-hover:text-navy-700 transition-colors">
-            Gastón Durio
-          </span>
-          <span className="text-xs text-slate-500 font-medium">
-            Abogado · Accidentes de tránsito
-          </span>
+        <Link href="/" aria-label="Gastón Durio, inicio" className="group">
+          <Logo compact />
         </Link>
 
         <ul className="hidden md:flex items-center gap-7">
@@ -34,7 +30,7 @@ export function Navbar() {
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="text-sm font-medium text-slate-600 hover:text-navy-600 transition-colors"
+                className="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors"
               >
                 {link.label}
               </Link>

@@ -43,7 +43,7 @@ export default function NoPagaPage() {
       {/* Breadcrumb */}
       <nav
         aria-label="Breadcrumb"
-        className="bg-slate-50 border-b border-slate-100"
+        className="bg-sand-50 border-b border-slate-100"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
           <ol className="flex items-center gap-2 text-xs text-slate-500">
@@ -101,7 +101,7 @@ export default function NoPagaPage() {
             ].map((item, i) => (
               <div
                 key={i}
-                className="flex items-start gap-4 bg-slate-50 rounded-2xl border border-slate-100 p-5"
+                className="flex items-start gap-4 bg-sand-50 rounded-2xl border border-slate-100 p-5"
               >
                 <div className="w-2 h-2 rounded-full bg-red-400 flex-shrink-0 mt-2" />
                 <div>

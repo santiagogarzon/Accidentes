@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LAWYER, WHATSAPP_URL } from "@/lib/constants";
+import { Logo } from "@/components/brand/logo";
 
 const footerLinks = [
   { label: "Inicio", href: "/" },
@@ -10,11 +11,11 @@ const footerLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-navy-900 text-slate-300">
+    <footer className="bg-navy-600 text-slate-300 border-t-4 border-brand-500">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           <div>
-            <p className="font-bold text-white text-xl mb-2">{LAWYER.name}</p>
+            <Logo tone="dark" className="mb-5" />
             <p className="text-slate-400 text-sm leading-relaxed">
               Especialista en reclamos por accidentes de tránsito en Córdoba.
               Honorarios solo si ganás.
@@ -24,7 +25,7 @@ export function Footer() {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-emerald-400 hover:text-emerald-300 transition-colors mt-4 text-sm font-medium"
+              className="inline-flex items-center gap-2 text-brand-400 hover:text-brand-300 transition-colors mt-4 text-sm font-medium"
             >
               <svg
                 viewBox="0 0 32 32"
@@ -62,7 +63,7 @@ export function Footer() {
             <address className="not-italic space-y-2 text-sm text-slate-400">
               <p>{LAWYER.city}</p>
               <a
-                href={`tel:${LAWYER.phone.replace(/\s/g, "")}`}
+                href={`tel:${LAWYER.phone.replace(/[\s-]/g, "")}`}
                 className="block hover:text-white transition-colors"
               >
                 {LAWYER.phone}
@@ -77,7 +78,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-navy-700 mt-12 pt-8 flex flex-col sm:flex-row justify-between gap-4 text-xs text-slate-500">
+        <div className="border-t border-navy-500/60 mt-12 pt-8 flex flex-col sm:flex-row justify-between gap-4 text-xs text-slate-500">
           <p>
             &copy; {new Date().getFullYear()} {LAWYER.name}. Todos los derechos
             reservados.

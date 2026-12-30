@@ -21,7 +21,7 @@ export function FAQSection({
 
   const bgClasses = {
     white: "bg-white",
-    slate: "bg-slate-50",
+    slate: "bg-sand-50",
   };
 
   return (
@@ -40,7 +40,7 @@ export function FAQSection({
                 onClick={() =>
                   setOpenIndex(openIndex === index ? null : index)
                 }
-                className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left hover:bg-slate-50 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600"
+                className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left hover:bg-sand-50 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600"
                 aria-expanded={openIndex === index}
               >
                 <span className="font-semibold text-navy-700 text-sm md:text-base leading-snug pr-2">

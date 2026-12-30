@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Montserrat } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { Navbar } from "@/components/layout/navbar";
@@ -8,10 +8,10 @@ import { WhatsAppButton } from "@/components/ui/whatsapp-button";
 import { SITE_URL, LAWYER } from "@/lib/constants";
 import { organizationSchema, legalServiceSchema } from "@/lib/schema";
 
-const inter = Inter({
+const montserrat = Montserrat({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-montserrat",
 });
 
 export const metadata: Metadata = {
@@ -36,7 +36,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${inter.variable}`}>
+    <html lang="es" className={`${montserrat.variable}`}>
       <head>
         <script
           type="application/ld+json"

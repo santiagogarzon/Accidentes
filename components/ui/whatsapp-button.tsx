@@ -21,13 +21,13 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Consultá tu caso por WhatsApp"
-      className="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm pl-4 pr-5 py-3 rounded-full shadow-[0_4px_20px_rgb(16_185_129/0.4)] transition-all duration-300 hover:scale-105 hover:shadow-[0_6px_28px_rgb(16_185_129/0.5)]"
+      className="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-brand-500 hover:bg-brand-600 text-white font-semibold text-sm pl-4 pr-5 py-3 rounded-full shadow-[0_4px_20px_rgb(242_107_33/0.4)] transition-all duration-300 hover:scale-105 hover:shadow-[0_6px_28px_rgb(242_107_33/0.5)]"
     >
       <WhatsAppIcon />
       <span className="hidden sm:inline">Consulta gratuita</span>
       <span className="absolute -top-1 -right-1 w-3 h-3">
-        <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping" />
-        <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500 border-2 border-white" />
+        <span className="absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75 animate-ping" />
+        <span className="relative inline-flex rounded-full h-3 w-3 bg-brand-500 border-2 border-white" />
       </span>
     </Link>
   );

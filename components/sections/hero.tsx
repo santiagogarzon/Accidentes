@@ -1,10 +1,13 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { WHATSAPP_URL } from "@/lib/constants";
+import { LogoMark } from "@/components/brand/logo";
 
 interface HeroProps {
   variant?: "dark" | "light";
   title: string;
+  /** Part of the title to paint orange, as on the brand board. */
+  highlight?: string;
   subtitle: string;
   showTrustBar?: boolean;
 }
@@ -12,7 +15,7 @@ interface HeroProps {
 function CheckIcon() {
   return (
     <svg
-      className="w-4 h-4 text-emerald-400 flex-shrink-0"
+      className="w-4 h-4 text-brand-400 flex-shrink-0"
       fill="none"
       stroke="currentColor"
       viewBox="0 0 24 24"
@@ -30,15 +33,17 @@ function CheckIcon() {
 export function Hero({
   variant = "dark",
   title,
+  highlight,
   subtitle,
   showTrustBar = false,
 }: HeroProps) {
+  const heading = renderTitle(title, highlight);
   if (variant === "light") {
     return (
-      <section className="bg-slate-50 border-b border-slate-100 py-16 md:py-20">
+      <section className="relative bg-sand-50 border-b-4 border-brand-500 py-16 md:py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-navy-600 leading-tight mb-5">
-            {title}
+            {heading}
           </h1>
           <p className="text-lg md:text-xl text-slate-600 leading-relaxed mb-8 max-w-2xl mx-auto">
             {subtitle}
@@ -58,38 +63,42 @@ export function Hero({
   }
 
   return (
-    <section className="relative min-h-[88vh] bg-navy-900 flex items-center overflow-hidden">
-      {/* Decorative background shapes */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-navy-700/40 blur-3xl" />
-        <div className="absolute bottom-0 left-0 w-80 h-80 rounded-full bg-navy-800/60 blur-2xl" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-navy-700/10 blur-3xl" />
-        {/* Grid pattern */}
-        <div
-          className="absolute inset-0 opacity-5"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 1px 1px, white 1px, transparent 0)",
-            backgroundSize: "40px 40px",
-          }}
+    <section className="relative min-h-[88vh] bg-navy-600 flex items-center overflow-hidden">
+      {/* Decorative background: soft light, shield watermark and the orange road */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+        <div className="absolute -top-32 -right-32 w-[520px] h-[520px] rounded-full bg-navy-400/20 blur-3xl" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 rounded-full bg-navy-900/60 blur-3xl" />
+        <LogoMark
+          tone="dark"
+          className="hidden lg:block absolute right-[4%] top-1/2 -translate-y-1/2 h-[440px] w-auto opacity-[0.12]"
         />
+        <svg
+          className="absolute -bottom-2 right-0 w-[70%] max-w-[760px] h-auto"
+          viewBox="0 0 760 220"
+          fill="none"
+          preserveAspectRatio="xMaxYMax meet"
+        >
+          <path d="M120 220 C 360 200 560 120 760 10" stroke="#F26B21" strokeWidth="14" />
+          <path d="M250 220 C 450 205 610 140 760 70" stroke="#F26B21" strokeWidth="6" strokeDasharray="34 22" opacity="0.85" />
+          <path d="M380 220 C 540 212 660 170 760 130" stroke="#F26B21" strokeWidth="14" />
+        </svg>
       </div>
 
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 w-full">
         <div className="max-w-3xl">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-4 py-1.5 mb-8">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-emerald-400 text-sm font-medium">
+          <div className="inline-flex items-center gap-2 bg-brand-500/10 border border-brand-500/20 rounded-full px-4 py-1.5 mb-8">
+            <span className="w-2 h-2 rounded-full bg-brand-400 animate-pulse" />
+            <span className="text-brand-400 text-sm font-medium">
               Consulta gratuita · Sin anticipo
             </span>
           </div>
 
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
-            {title}
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1] mb-6">
+            {heading}
           </h1>
 
-          <p className="text-lg md:text-xl text-slate-300 leading-relaxed mb-10 max-w-2xl">
+          <p className="text-lg md:text-xl text-navy-100 leading-relaxed mb-10 max-w-2xl">
             {subtitle}
           </p>
 
@@ -98,7 +107,7 @@ export function Hero({
               as={Link}
               href={WHATSAPP_URL}
               size="lg"
-              className="bg-emerald-500 hover:bg-emerald-600 text-white shadow-lg shadow-emerald-500/25 border-0 font-bold"
+              className="bg-brand-500 hover:bg-brand-600 text-white shadow-lg shadow-brand-500/25 border-0 font-bold"
             >
               <WhatsAppMiniIcon />
               Consultar por WhatsApp
@@ -123,7 +132,7 @@ export function Hero({
               ].map((item) => (
                 <div key={item} className="flex items-center gap-2">
                   <CheckIcon />
-                  <span className="text-slate-300 text-sm">{item}</span>
+                  <span className="text-navy-100 text-sm font-medium">{item}</span>
                 </div>
               ))}
             </div>
@@ -131,6 +140,19 @@ export function Hero({
         </div>
       </div>
     </section>
+  );
+}
+
+function renderTitle(title: string, highlight?: string) {
+  if (!highlight) return title;
+  const at = title.lastIndexOf(highlight);
+  if (at === -1) return title;
+  return (
+    <>
+      {title.slice(0, at)}
+      <span className="text-brand-500">{highlight}</span>
+      {title.slice(at + highlight.length)}
+    </>
   );
 }
 

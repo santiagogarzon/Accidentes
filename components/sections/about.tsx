@@ -4,7 +4,7 @@ import { LAWYER, WHATSAPP_URL } from "@/lib/constants";
 function CredentialItem({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex items-center gap-3 py-3 border-b border-slate-100 last:border-0">
-      <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 flex-shrink-0" />
+      <div className="w-1.5 h-1.5 rounded-full bg-brand-500 flex-shrink-0" />
       <span className="text-slate-600 text-sm">{children}</span>
     </div>
   );
@@ -16,7 +16,7 @@ export function About() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
-            <div className="inline-block text-xs font-semibold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full mb-5">
+            <div className="inline-block text-xs font-semibold uppercase tracking-wider text-brand-600 bg-brand-50 px-3 py-1 rounded-full mb-5">
               Quién va a analizar tu caso
             </div>
             <h2 className="text-3xl md:text-4xl font-bold text-navy-600 mb-5 leading-tight">
@@ -67,7 +67,7 @@ export function About() {
             </div>
 
             {/* Credentials */}
-            <div className="bg-slate-50 rounded-2xl border border-slate-100 p-6">
+            <div className="bg-sand-50 rounded-2xl border border-slate-100 p-6">
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
                 Información relevante
               </p>

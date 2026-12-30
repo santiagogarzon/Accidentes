@@ -82,7 +82,7 @@ export function FeeModel({ id }: FeeModelProps) {
               key={index}
               className="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-7 text-center hover:bg-white/15 transition-colors"
             >
-              <div className="w-14 h-14 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center mx-auto mb-4">
+              <div className="w-14 h-14 rounded-xl bg-brand-500/20 text-brand-300 flex items-center justify-center mx-auto mb-4">
                 {feature.icon}
               </div>
               <h3 className="font-bold text-white text-lg mb-2">

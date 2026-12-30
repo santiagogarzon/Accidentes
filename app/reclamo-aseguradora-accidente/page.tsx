@@ -43,7 +43,7 @@ export default function ReclamoAseguradoraPage() {
       {/* Breadcrumb */}
       <nav
         aria-label="Breadcrumb"
-        className="bg-slate-50 border-b border-slate-100"
+        className="bg-sand-50 border-b border-slate-100"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
           <ol className="flex items-center gap-2 text-xs text-slate-500">
@@ -159,7 +159,7 @@ export default function ReclamoAseguradoraPage() {
       </ContentBlock>
 
       {/* Interlinking */}
-      <section className="py-12 bg-slate-50 border-t border-slate-100">
+      <section className="py-12 bg-sand-50 border-t border-slate-100">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-6">
             También puede interesarte
