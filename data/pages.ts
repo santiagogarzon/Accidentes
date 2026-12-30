@@ -12,13 +12,13 @@ export const pagesData = {
     slug: "/reclamo-aseguradora-accidente",
   },
   noPaga: {
-    title: "La aseguradora no paga tu accidente: qué podés hacer | Gastón Durio",
+    title: "La aseguradora no paga tu accidente: qué podés hacer",
     description:
       "Si la aseguradora rechaza o ignora tu reclamo por accidente de tránsito, tenés opciones legales. Conocé cómo actuar. Abogado en Córdoba. Consulta gratuita.",
     slug: "/aseguradora-no-paga-accidente",
   },
   cordoba: {
-    title: "Abogado especialista en accidentes de tránsito en Córdoba | Gastón Durio",
+    title: "Abogado especialista en accidentes de tránsito en Córdoba",
     description:
       "Gastón Durio, abogado en Córdoba especializado en siniestros viales y reclamos a aseguradoras. Atención personalizada. Honorarios sobre resultado. Consultá sin cargo.",
     slug: "/abogado-accidente-transito-cordoba",
